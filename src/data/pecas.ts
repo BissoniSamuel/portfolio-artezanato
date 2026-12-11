@@ -55,7 +55,6 @@ export const PECAS: Peca[] = [
       '/pecas/floral/imagem-floral.jpg',
       '/pecas/floral/imagem-floral-2.jpg',
       '/pecas/floral/imagem-floral-3.jpg',
-      '/pecas/floral/imagem-floral-4.jpg',
     ],
     fichaTecnica: [
       { rotulo: 'Material', valor: 'Gesso ou cimento (CPV)' },
@@ -102,23 +101,35 @@ export const PECAS: Peca[] = [
     ],
   },
   {
-    id: 'bloquete',
-    nome: 'Bloquete / Piso Intertravado',
-    categoria: 'Pavimentação (A definir)',
+    id: 'pavers-tijolinho',
+    nome: 'Pavers Tijolinho',
+    categoria: 'Pavimentação · Cimento CPV',
     descricao:
-      'Bloco de concreto pré-moldado para pavimentação intertravada de calçadas, garagens, pátios e caminhos externos. Oferece alta durabilidade, escoamento eficiente de água e assentamento versátil (descrição a definir).',
+      'Paver tijolinho para pavimentação intertravada produzido artesanalmente em cimento CPV com aditivo plastificante, fibras e agregados de brita. Oferece acabamento uniforme de face e planicidade, com peças sem rebarbas ou quebras.',
     fotos: [
-      '/pecas/bloquete/1.jpg',
-      '/pecas/bloquete/2.webp',
-      '/pecas/bloquete/3.jfif',
+      '/pecas/pavers-tijolinho/imagem-pavers-tijolinho.jpg',
+      '/pecas/pavers-tijolinho/imagem-pavers-tijolinho-2.jpg',
+      '/pecas/pavers-tijolinho/imagem-pavers-tijolinho-3.jpg',
+      '/pecas/pavers-tijolinho/imagem-pavers-tijolinho-4.jpg',
     ],
     fichaTecnica: [
-      { rotulo: 'Dimensões', valor: '20 × 10 cm (A definir)' },
-      { rotulo: 'Espessura', valor: '6 cm / 8 cm (A definir)' },
-      { rotulo: 'Rendimento', valor: '50 peças/m² (A definir)' },
-      { rotulo: 'Material', valor: 'Concreto vibroprensado (A definir)' },
-      { rotulo: 'Resistência (MPa)', valor: 'A definir' },
-      { rotulo: 'Uso indicado', valor: 'Calçadas, garagens e áreas externas (A definir)' },
+      { rotulo: 'Material', valor: 'Cimento CPV' },
+      {
+        rotulo: 'Composição',
+        valor: 'Aditivo plastificante, fibras, areia de brita, brita e brita média',
+      },
+      { rotulo: 'Código (Cimento)', valor: '3350' },
+      { rotulo: 'Dimensional', valor: '20 × 10 cm · espessura de 6 cm' },
+      { rotulo: 'Rendimento', valor: '50 peças/m²' },
+      { rotulo: 'Cor in natura', valor: 'Cinza em cimento' },
+      {
+        rotulo: 'Acabamento',
+        valor: 'Peça sem rebarbas ou quebras, com melhor acabamento de face e planicidade',
+      },
+      {
+        rotulo: 'Observação artesanal',
+        valor: 'Dimensional, cor, planicidade e furos inerentes ao processo podem variar por ser artesanal',
+      },
     ],
   },
 ];

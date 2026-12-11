@@ -18,10 +18,12 @@ export function App() {
   }, []);
 
   const pecaPrincipal = PECAS[0];
-  const pecaReserva = PECAS.find((p) => p.id === 'bloquete');
+  const pecaReserva = PECAS.find((p) => p.id === 'pavers-tijolinho');
   const pecaDestaque =
     usarFotoReserva && pecaReserva ? pecaReserva : pecaPrincipal;
-  const fotoHero = pecaDestaque?.fotos[0] ?? '/pecas/bloquete/1.jpg';
+  const fotoHero =
+    pecaDestaque?.fotos[0] ??
+    '/pecas/pavers-tijolinho/imagem-pavers-tijolinho.jpg';
   const whatsappGeralUrl = gerarLinkWhatsApp(
     EMPRESA.whatsappNumero,
     EMPRESA.whatsappMensagem,

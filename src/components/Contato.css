@@ -1,19 +1,19 @@
 .site-footer {
   background-color: var(--bg-sand);
   border-top: 1px solid var(--border-hairline);
-  padding-block: 4rem 2.25rem;
+  padding-block: 3.25rem 2rem;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 2.5rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 3rem;
+  gap: 2.25rem;
   align-items: start;
 }
 
@@ -75,9 +75,11 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.footer-whatsapp-btn:hover {
-  background-color: transparent;
-  color: var(--ink-primary);
+@media (hover: hover) {
+  .footer-whatsapp-btn:hover {
+    background-color: transparent;
+    color: var(--ink-primary);
+  }
 }
 
 .footer-whatsapp-icone {
@@ -163,6 +165,10 @@ a.footer-canal-linha:hover {
 @media (min-width: 900px) {
   .site-footer {
     padding-block: 5.5rem 2.75rem;
+  }
+
+  .footer-inner {
+    gap: 3.5rem;
   }
 
   .footer-grid {

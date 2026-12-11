@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light only;
+
   /* =========================================================
      COR DE DESTAQUE — altere apenas --accent para trocar o tema
      ========================================================= */
@@ -38,14 +40,23 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
-  background-color: var(--bg-page);
-  color: var(--ink-primary);
+  color-scheme: light only;
+  background-color: #f5f2ec;
+  color: #141413;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  html {
+    color-scheme: light only;
+    background-color: #f5f2ec;
+    color: #141413;
+  }
 }
 
 body {
@@ -59,7 +70,7 @@ body {
 /* Textura sutil mineral / concreto sem interferir na leitura */
 body::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 999;
@@ -76,6 +87,11 @@ img {
 button,
 a {
   font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:visited {
   color: inherit;
 }
 
