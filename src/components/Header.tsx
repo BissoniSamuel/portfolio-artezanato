@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { resolverAssetPublico } from '../data/pecas';
 import type { EmpresaInfo } from '../data/pecas';
 import './Header.css';
 
@@ -17,7 +18,7 @@ export function Header({ empresa, totalPecas }: HeaderProps) {
         <a href="#topo" className="header-brand" aria-label={empresa.nome}>
           {!logoComErro ? (
             <img
-              src={empresa.logoUrl}
+              src={resolverAssetPublico(empresa.logoUrl)}
               alt={`Logomarca ${empresa.nome}`}
               className="header-logo-img"
               onError={() => setLogoComErro(true)}

@@ -130,3 +130,21 @@ export function gerarLinkWhatsApp(numero: string, mensagem: string): string {
   const apenasDigitos = numero.replace(/\D/g, '');
   return `https://wa.me/${apenasDigitos}?text=${encodeURIComponent(mensagem)}`;
 }
+
+/**
+ * Resolve caminhos da pasta public considerando o base path configurado no Vite.
+ */
+export function resolverAssetPublico(caminho: string): string {
+  if (
+    caminho.startsWith('http://') ||
+    caminho.startsWith('https://') ||
+    caminho.startsWith('data:')
+  ) {
+    return caminho;
+  }
+  const base = import.meta.env.BASE_URL;
+  if (base !== '/' && caminho.startsWith(base)) {
+    return caminho;
+  }
+  return `${base}${caminho.replace(/^\/+/, '')}`;
+}

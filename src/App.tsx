@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { Contato } from './components/Contato';
 import { Header } from './components/Header';
 import { PecaCard } from './components/PecaCard';
-import { EMPRESA, PECAS, gerarLinkWhatsApp } from './data/pecas';
+import {
+  EMPRESA,
+  PECAS,
+  gerarLinkWhatsApp,
+  resolverAssetPublico,
+} from './data/pecas';
 import './App.css';
 
 export function App() {
@@ -75,7 +80,7 @@ export function App() {
             <figure className="hero-midia">
               <div className="hero-moldura">
                 <img
-                  src={fotoHero}
+                  src={resolverAssetPublico(fotoHero)}
                   alt={
                     pecaDestaque
                       ? `${pecaDestaque.nome} — Fotografia em destaque ${EMPRESA.nome}`

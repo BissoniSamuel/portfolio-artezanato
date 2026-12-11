@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { gerarLinkWhatsApp } from '../data/pecas';
+import { gerarLinkWhatsApp, resolverAssetPublico } from '../data/pecas';
 import type { EmpresaInfo, Peca } from '../data/pecas';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import './PecaCard.css';
@@ -95,7 +95,7 @@ export function PecaCard({ peca, indice, empresa }: PecaCardProps) {
     if (fotosComErro[url]) {
       return gerarPreviewFallback(peca.nome, idx, url);
     }
-    return url;
+    return resolverAssetPublico(url);
   };
 
   const numeroPeca = String(indice + 1).padStart(2, '0');
