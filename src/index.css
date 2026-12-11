@@ -1,0 +1,116 @@
+:root {
+  /* =========================================================
+     COR DE DESTAQUE — altere apenas --accent para trocar o tema
+     ========================================================= */
+  --accent: #8c7a62;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 42%, transparent);
+
+  /* Paleta arquitetônica: off-white, areia, bege mineral, cinza cimento */
+  --bg-page: #f5f2ec;
+  --bg-paper: #faf8f4;
+  --bg-sand: #eae4d8;
+  --bg-mineral: #ded6c8;
+  --bg-cement: #c9c4bb;
+
+  /* Tipografia em preto mineral e tons de pedra */
+  --ink-primary: #141413;
+  --ink-secondary: #45433e;
+  --ink-muted: #76726a;
+
+  /* Linhas e molduras arquitetônicas */
+  --border-hairline: rgba(20, 20, 19, 0.14);
+  --border-soft: rgba(20, 20, 19, 0.08);
+
+  /* Tipografia editorial + técnica */
+  --font-serif: 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-sans: 'DM Sans', 'Inter', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+
+  /* Largura editorial ampla com respiro lateral generoso */
+  --container-max: 1280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg-page);
+  overflow-x: clip;
+}
+
+/* Textura sutil mineral / concreto sem interferir na leitura */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  image-orientation: from-image;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink-primary);
+  outline-offset: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 3.5rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

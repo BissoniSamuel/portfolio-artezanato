@@ -1,0 +1,173 @@
+.site-footer {
+  background-color: var(--bg-sand);
+  border-top: 1px solid var(--border-hairline);
+  padding-block: 4rem 2.25rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.footer-chamada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.footer-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+
+.footer-titulo {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.2vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  max-width: 18ch;
+}
+
+.footer-titulo em {
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.footer-descricao {
+  margin: 1.25rem 0 2rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 46ch;
+}
+
+.footer-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 1rem 1.85rem;
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+  border: 1px solid var(--ink-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.footer-whatsapp-btn:hover {
+  background-color: transparent;
+  color: var(--ink-primary);
+}
+
+.footer-whatsapp-icone {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.footer-canais {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.footer-canal-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 1.125rem;
+  border-bottom: 1px solid var(--border-hairline);
+  text-decoration: none;
+  color: var(--ink-primary);
+  transition: padding-inline-start 0.25s ease, color 0.2s ease;
+}
+
+a.footer-canal-linha:hover {
+  padding-inline-start: 0.5rem;
+  color: var(--ink-secondary);
+}
+
+.footer-canal-rotulo {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.footer-canal-valor {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-colofao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 520px) {
+  .footer-whatsapp-btn {
+    width: fit-content;
+  }
+
+  .footer-canal-linha {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+
+  .footer-canal-valor {
+    text-align: right;
+  }
+
+  .footer-colofao {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .site-footer {
+    padding-block: 5.5rem 2.75rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+    align-items: end;
+  }
+}
