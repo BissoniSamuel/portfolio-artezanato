@@ -203,7 +203,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.25rem;
-  align-items: end;
+  align-items: start;
 }
 
 .colecao-intro-coluna {
@@ -230,10 +230,81 @@
   max-width: 24ch;
 }
 
+.colecao-topicos-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.colecao-topico-atalho {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-primary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.colecao-topico-atalho:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-secondary);
+}
+
+.colecao-topico-contagem {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
 .colecao-sumario {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+}
+
+.colecao-sumario-grupo {
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid var(--border-hairline);
+}
+
+.colecao-sumario-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-block: 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--border-soft);
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.colecao-sumario-cabecalho:hover {
+  color: var(--ink-primary);
+}
+
+.colecao-sumario-topico-titulo {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.colecao-sumario-topico-qtd {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .colecao-sumario-item {
@@ -273,11 +344,62 @@
 }
 
 /* =========================================================
-   LISTA DE PÁGINAS DE PRODUTO
+   SEÇÕES DE TÓPICOS E LISTA DE PÁGINAS DE PRODUTO
    ========================================================= */
 .pecas-lista {
   display: flex;
   flex-direction: column;
+}
+
+.topico-secao {
+  scroll-margin-top: 0.5rem;
+}
+
+.topico-cabecalho {
+  background-color: var(--bg-mineral);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-block: 2rem;
+}
+
+.topico-cabecalho-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.topico-cabecalho-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.topico-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.topico-titulo {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 6vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.topico-subtitulo {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 46ch;
 }
 
 @media (min-width: 520px) {
@@ -348,5 +470,19 @@
   .colecao-intro-grid {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 4rem;
+  }
+
+  .topico-cabecalho {
+    padding-block: 2.75rem;
+  }
+
+  .topico-cabecalho-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .topico-subtitulo {
+    justify-self: end;
+    text-align: right;
   }
 }

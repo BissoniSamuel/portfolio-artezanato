@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import { gerarLinkWhatsApp, resolverAssetPublico } from '../data/pecas';
-import type { EmpresaInfo, Peca } from '../data/pecas';
+import type { AjusteFoto, EmpresaInfo, Peca } from '../data/pecas';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import './PecaCard.css';
 
@@ -8,6 +9,35 @@ interface PecaCardProps {
   peca: Peca;
   indice: number;
   empresa: EmpresaInfo;
+}
+
+function ehVideo(url: string): boolean {
+  return /\.(mp4|webm|ogg)$/i.test(url.split('?')[0]);
+}
+
+function obterEstiloFoto(
+  ajuste?: string | AjusteFoto,
+): CSSProperties | undefined {
+  if (!ajuste) {
+    return undefined;
+  }
+  if (typeof ajuste === 'string') {
+    return { objectPosition: ajuste };
+  }
+  const estilo: CSSProperties = {};
+  if (ajuste.position) {
+    estilo.objectPosition = ajuste.position;
+  }
+  if (ajuste.fit) {
+    estilo.objectFit = ajuste.fit;
+  }
+  if (ajuste.scale && ajuste.scale !== 1) {
+    estilo.transform = `scale(${ajuste.scale})`;
+    if (ajuste.origin) {
+      estilo.transformOrigin = ajuste.origin;
+    }
+  }
+  return estilo;
 }
 
 function escaparXml(texto: string): string {
@@ -67,8 +97,6 @@ function gerarPreviewFallback(
 export function PecaCard({ peca, indice, empresa }: PecaCardProps) {
   const [fotoAtiva, setFotoAtiva] = useState(0);
   const [fotosComErro, setFotosComErro] = useState<Record<string, boolean>>({});
-  const [fotosBaixaRes, setFotosBaixaRes] = useState<Record<string, boolean>>({});
-  const [fotosRetrato, setFotosRetrato] = useState<Record<string, boolean>>({});
 
   const fotosValidas =
     peca.fotos.length > 0 ? peca.fotos : [`/pecas/${peca.id}/1.jpg`];
@@ -77,18 +105,6 @@ export function PecaCard({ peca, indice, empresa }: PecaCardProps) {
 
   const registrarErroFoto = (url: string) => {
     setFotosComErro((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
-  };
-
-  const verificarDimensoes = (
-    url: string,
-    larguraNatural: number,
-    alturaNatural: number,
-  ) => {
-    if (larguraNatural > 0 && larguraNatural < 420) {
-      setFotosBaixaRes((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
-    } else if (larguraNatural >= 420 && alturaNatural > larguraNatural) {
-      setFotosRetrato((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
-    }
   };
 
   const obterSrcExibicao = (url: string, idx: number): string => {
@@ -106,11 +122,15 @@ export function PecaCard({ peca, indice, empresa }: PecaCardProps) {
     mensagemOrcamento,
   );
   const usarFallback = Boolean(fotosComErro[fotoAtualUrl]);
-  const usarPassePartout = Boolean(
-    fotosBaixaRes[fotoAtualUrl] && !usarFallback,
-  );
-  const usarRetrato = Boolean(fotosRetrato[fotoAtualUrl] && !usarFallback);
-  const molduraClasse = `peca-foto-moldura${usarFallback ? ' is-fallback' : ''}${usarPassePartout ? ' is-passe-partout' : ''}${usarRetrato ? ' is-retrato' : ''}`;
+  const fotoAtualEhVideo = ehVideo(fotoAtualUrl);
+  const focoAtual = peca.focoFotos?.[fotoAtualUrl] ?? peca.ajusteFotosPadrao;
+  const primeiraImagemUrl = fotosValidas.find((url) => !ehVideo(url));
+  const posterVideoUrl = primeiraImagemUrl
+    ? resolverAssetPublico(primeiraImagemUrl)
+    : undefined;
+  const molduraClasse = `peca-foto-moldura${
+    usarFallback ? ' is-fallback' : ''
+  }${fotoAtualEhVideo && !usarFallback ? ' is-video' : ''}`;
   const alternada = indice % 2 === 1;
 
   return (
@@ -141,25 +161,36 @@ export function PecaCard({ peca, indice, empresa }: PecaCardProps) {
         <div className="peca-galeria">
           <figure className="peca-prancha">
             <div className={molduraClasse}>
-              <img
-                key={`${peca.id}-${indiceSeguro}-${fotosComErro[fotoAtualUrl] ? 'fb' : 'real'}`}
-                src={obterSrcExibicao(fotoAtualUrl, indiceSeguro)}
-                alt={`${peca.nome} — Prancha ${indiceSeguro + 1} de ${fotosValidas.length}`}
-                className="peca-foto-principal"
-                onLoad={(e) =>
-                  verificarDimensoes(
-                    fotoAtualUrl,
-                    e.currentTarget.naturalWidth,
-                    e.currentTarget.naturalHeight,
-                  )
-                }
-                onError={() => registrarErroFoto(fotoAtualUrl)}
-              />
+              {fotoAtualEhVideo && !usarFallback ? (
+                <video
+                  key={`${peca.id}-${indiceSeguro}-video`}
+                  src={resolverAssetPublico(fotoAtualUrl)}
+                  poster={posterVideoUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="peca-video-principal"
+                  aria-label={`Vídeo de apresentação — ${peca.nome}`}
+                  onError={() => registrarErroFoto(fotoAtualUrl)}
+                />
+              ) : (
+                <img
+                  key={`${peca.id}-${indiceSeguro}-${fotosComErro[fotoAtualUrl] ? 'fb' : 'real'}`}
+                  src={obterSrcExibicao(fotoAtualUrl, indiceSeguro)}
+                  alt={`${peca.nome} — Prancha ${indiceSeguro + 1} de ${fotosValidas.length}`}
+                  className="peca-foto-principal"
+                  style={
+                    !usarFallback ? obterEstiloFoto(focoAtual) : undefined
+                  }
+                  onError={() => registrarErroFoto(fotoAtualUrl)}
+                />
+              )}
             </div>
 
             <figcaption className="peca-prancha-legenda">
               <span>
-                Prancha {String(indiceSeguro + 1).padStart(2, '0')} /{' '}
+                {fotoAtualEhVideo ? 'Vídeo' : 'Prancha'}{' '}
+                {String(indiceSeguro + 1).padStart(2, '0')} /{' '}
                 {String(fotosValidas.length).padStart(2, '0')}
               </span>
               <span>{peca.nome}</span>
@@ -170,28 +201,65 @@ export function PecaCard({ peca, indice, empresa }: PecaCardProps) {
             <div
               className="peca-miniaturas"
               role="group"
-              aria-label={`Galeria de imagens de ${peca.nome}`}
+              aria-label={`Galeria de mídias de ${peca.nome}`}
             >
               {fotosValidas.map((url, idx) => {
                 const ativa = idx === indiceSeguro;
+                const itemEhVideo = ehVideo(url);
                 return (
                   <button
                     key={`${url}-${idx}`}
                     type="button"
-                    className={`peca-miniatura${ativa ? ' is-ativa' : ''}`}
+                    className={`peca-miniatura${ativa ? ' is-ativa' : ''}${
+                      itemEhVideo ? ' is-video' : ''
+                    }`}
                     onClick={() => setFotoAtiva(idx)}
                     aria-pressed={ativa}
-                    aria-label={`Ver foto ${idx + 1} de ${peca.nome}`}
+                    aria-label={
+                      itemEhVideo
+                        ? `Ver vídeo ${idx + 1} de ${peca.nome}`
+                        : `Ver foto ${idx + 1} de ${peca.nome}`
+                    }
                   >
-                    <img
-                      src={obterSrcExibicao(url, idx)}
-                      alt=""
-                      className="peca-miniatura-img"
-                      loading="lazy"
-                      onError={() => registrarErroFoto(url)}
-                    />
+                    {itemEhVideo ? (
+                      <span className="peca-miniatura-video" aria-hidden="true">
+                        {posterVideoUrl && (
+                          <img
+                            src={posterVideoUrl}
+                            alt=""
+                            className="peca-miniatura-video-poster"
+                            loading="lazy"
+                          />
+                        )}
+                        <span className="peca-miniatura-play">
+                          <svg
+                            viewBox="0 0 16 16"
+                            width="12"
+                            height="12"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path d="M4.5 2.75L13 8l-8.5 5.25V2.75z" />
+                          </svg>
+                        </span>
+                      </span>
+                    ) : (
+                      <span className="peca-miniatura-quadro">
+                        <img
+                          src={obterSrcExibicao(url, idx)}
+                          alt=""
+                          className="peca-miniatura-img"
+                          style={obterEstiloFoto(
+                            peca.focoFotos?.[url] ?? peca.ajusteFotosPadrao,
+                          )}
+                          loading="lazy"
+                          onError={() => registrarErroFoto(url)}
+                        />
+                      </span>
+                    )}
                     <span className="peca-miniatura-num" aria-hidden="true">
                       {String(idx + 1).padStart(2, '0')}
+                      {itemEhVideo ? ' · VÍDEO' : ''}
                     </span>
                   </button>
                 );
